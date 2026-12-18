@@ -159,7 +159,7 @@ pub(crate) async fn read_body_capped(
 
 pub(crate) fn build_http_client() -> Result<Client, DiscoveryError> {
     let client = reqwest::Client::builder()
-        .use_rustls_tls()
+        .tls_backend_rustls()
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(30))
         .build()
